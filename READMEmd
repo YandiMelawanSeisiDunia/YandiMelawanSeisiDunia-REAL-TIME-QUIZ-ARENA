@@ -1,0 +1,209 @@
+# 🎮 REAL-TIME QUIZ ARENA
+
+## Final Project Cloud Computing
+
+REAL-TIME QUIZ ARENA merupakan aplikasi game kuis multiplayer berbasis web yang memanfaatkan teknologi WebSocket untuk komunikasi secara real-time antar pemain. Sistem memungkinkan beberapa pemain bergabung ke dalam sebuah room permainan, menjawab pertanyaan secara bersamaan, menghitung skor secara otomatis di server, menyimpan hasil permainan ke database, serta menampilkan dashboard statistik performa pemain berdasarkan data hasil permainan.
+
+---
+
+# 👨‍💻 Anggota Kelompok
+
+| Nama | NPM | Peran |
+|------|------|-------------------------------|
+| Muhammad Riyandi | 2410010038 | Backend Developer & WebSocket Integration |
+| Nadia Iqlimah | 2410010215 | Frontend Developer |
+| Ahmad Taufik Anas | 2410010432 | Database Developer |
+| Muhammad Reza Aryaraj | 2410010398 | UI/UX Designer |
+| Muhammad Rifqi Fadhilah | 2410010281 | Testing & Quality Assurance (QA) |
+| Mazaya Amalia Dewi | 2410010422 | Data Analyst & Documentation |
+
+---
+
+# 🔗 Link Penting
+
+## 🎥 Video Demo
+https://youtu.be/RrlaPVl4K0Y?si=kikfSuQ7S7n4I6X4
+
+## 📄 Proposal PDF
+[text](Proposal_Project_Real_Time_Quiz_Arena.docx)
+
+## 📄 Laporan Akhir PDF
+[docs/Laporan_Akhir.pdf](<Laporan Game Real-Time Quiz Arena.docx>)
+
+## 📄 Slide Presentasi PDF
+[docs/Slide_Presentasi.pdf](<Real-Time Quiz Arena.pptx>)
+
+---
+
+# 🛠️ Teknologi yang Digunakan
+
+- PHP
+- JavaScript
+- HTML5
+- CSS3
+- Bootstrap
+- MySQL
+- WebSocket
+- Apache (XAMPP)
+- Git
+- GitHub
+
+---
+
+# 🏗️ Arsitektur Sistem
+
+Sistem menggunakan arsitektur **Client-Server**.
+
+- Client mengakses aplikasi menggunakan web browser.
+- Server PHP menangani proses bisnis aplikasi.
+- WebSocket digunakan untuk komunikasi real-time antar pemain.
+- MySQL digunakan sebagai media penyimpanan data pemain, soal, skor, dan riwayat permainan.
+- Dashboard statistik mengambil data hasil permainan dari database untuk ditampilkan dalam bentuk informasi performa pemain.
+
+---
+
+# ✨ Fitur Sistem
+
+- Login pemain
+- Registrasi pemain
+- Membuat Room Game
+- Bergabung ke Room Game
+- Menunggu pemain lain bergabung
+- Komunikasi Real-Time menggunakan WebSocket
+- Multiplayer minimal 2 pemain
+- Sinkronisasi soal secara real-time
+- Timer permainan
+- Perhitungan skor otomatis di server
+- Penyimpanan hasil permainan ke database
+- Dashboard skor pemain
+- Statistik performa pemain
+- Riwayat permainan
+- Leaderboard pemain
+
+---
+
+# 📷 Screenshot Sistem
+
+## 1. Halaman Login
+
+![alt text](01_login.png)
+---
+
+## 2. Halaman Room Game
+
+![alt text](02_room_host_player.png)
+---
+
+## 3. Dashboard Statistik
+
+![alt text](05_statistik-1.png)
+---
+
+# 🚀 Cara Menjalankan Sistem
+
+1. Install XAMPP.
+2. Jalankan Apache dan MySQL.
+3. Import database menggunakan file SQL yang tersedia pada folder **database**.
+4. Jalankan server WebSocket.
+5. Letakkan project pada folder **htdocs**.
+6. Buka browser kemudian akses:
+
+```
+http://localhost/REAL-TIME-QUIZ-ARENA
+```
+
+7. Login menggunakan akun pemain.
+8. Buat room atau bergabung ke room yang tersedia.
+9. Mulai permainan bersama pemain lain secara real-time.
+10. Setelah permainan selesai, sistem akan menyimpan hasil permainan dan menampilkan statistik pemain.
+
+---
+
+# 📊 Analisis Statistik
+
+Analisis dilakukan berdasarkan data hasil permainan yang tersimpan pada database.
+
+## 1. Apakah performa pemain meningkat setelah beberapa kali bermain?
+
+Berdasarkan data riwayat permainan, sistem dapat menampilkan perkembangan skor setiap pemain dari beberapa pertandingan sehingga dapat diketahui apakah terjadi peningkatan performa pemain dari waktu ke waktu.
+
+## 2. Apakah terdapat pemain yang lebih konsisten dibanding pemain lain?
+
+Dashboard statistik menampilkan rata-rata skor, jumlah kemenangan, jumlah permainan, serta riwayat permainan sehingga dapat dibandingkan tingkat konsistensi masing-masing pemain.
+
+## 3. Apakah hipotesis pada proposal terbukti?
+
+Berdasarkan hasil implementasi dan data permainan yang tersimpan pada database, penggunaan teknologi WebSocket berhasil memberikan komunikasi real-time antar pemain sehingga seluruh pemain memperoleh informasi permainan secara sinkron dengan waktu respons yang cepat.
+
+---
+
+# 📁 Struktur Repository
+
+```
+REAL-TIME-QUIZ-ARENA
+│
+├── assets/
+├── css/
+├── database/
+│   └── realtime_quiz.sql
+├── docs/
+│   ├── Proposal.pdf
+│   ├── Laporan_Akhir.pdf
+│   └── Slide_Presentasi.pdf
+├── js/
+├── websocket/
+├── index.php
+├── login.php
+├── register.php
+├── room.php
+├── game.php
+├── dashboard.php
+├── README.md
+└── ...
+```
+
+---
+
+# 📂 Database
+
+Database digunakan untuk menyimpan data berikut:
+
+- Data pemain
+- Data soal
+- Data room permainan
+- Data skor
+- Riwayat permainan
+- Statistik pemain
+
+Database disertakan dalam repository dalam bentuk file SQL.
+
+---
+
+# 📈 Hasil Implementasi
+
+Aplikasi berhasil mengimplementasikan:
+
+- Sistem permainan multiplayer berbasis WebSocket.
+- Komunikasi real-time antar pemain.
+- Perhitungan skor otomatis pada server.
+- Penyimpanan hasil permainan ke database.
+- Dashboard statistik pemain.
+- Analisis performa pemain berdasarkan data hasil permainan.
+
+---
+
+# 🎯 Kesimpulan
+
+REAL-TIME QUIZ ARENA berhasil memenuhi seluruh kebutuhan proyek akhir Cloud Computing dengan mengimplementasikan komunikasi real-time menggunakan WebSocket, sistem multiplayer minimal dua pemain, penyimpanan hasil permainan ke database, dashboard statistik pemain, serta analisis performa berdasarkan data permainan yang tersimpan. Sistem mampu memberikan pengalaman bermain yang interaktif, sinkron, dan dapat digunakan sebagai media evaluasi performa pemain melalui data statistik yang dihasilkan.
+
+---
+
+# 📚 Mata Kuliah
+
+**Cloud Computing**
+
+Program Studi Teknik Informatika
+
+Universitas Islam Kalimantan Muhammad Arsyad Al Banjari Banjarmasin
+
+Semester Genap 2025/2026

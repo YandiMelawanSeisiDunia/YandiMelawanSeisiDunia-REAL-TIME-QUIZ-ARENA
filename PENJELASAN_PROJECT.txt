@@ -1,0 +1,186 @@
+PENJELASAN PROJECT REAL-TIME QUIZ ARENA
+
+1. Gambaran Umum
+
+Real-Time Quiz Arena adalah game kuis multiplayer berbasis web. Aplikasi ini memungkinkan satu host/admin dan beberapa player bergabung dalam satu room serta bermain secara real-time.
+
+Project dibuat untuk memenuhi tugas mata kuliah Cloud Computing dengan menerapkan konsep client-server, WebSocket, database terpusat, dan analisis statistik hasil permainan.
+
+2. Peran Pengguna
+
+A. Host/Admin
+
+Host bertugas untuk:
+
+* Masuk menggunakan nama dan password admin.
+* Melihat daftar player di dalam room.
+* Memulai permainan.
+* Melanjutkan soal berikutnya.
+* Memantau skor dan status jawaban player.
+* Melakukan reset room.
+* Membuka leaderboard dan dashboard statistik.
+* Menghapus data hasil pengujian.
+
+Password host:
+
+pocongsalto
+
+B. Player
+
+Player bertugas untuk:
+
+* Masuk menggunakan nama.
+* Menunggu permainan dimulai oleh host.
+* Menjawab soal pilihan ganda.
+* Melihat timer dan skor.
+* Melihat ranking secara real-time.
+* Kembali ke room setelah permainan selesai.
+
+3. Aturan Permainan
+
+* Game membutuhkan minimal dua player.
+* Host tidak dihitung sebagai player.
+* Setiap permainan terdiri dari lima soal.
+* Soal diambil dari bank soal dalam database.
+* Setiap soal memiliki waktu sepuluh detik.
+* Player memilih jawaban A, B, C, atau D.
+* Jawaban dan waktu respons dikirim ke WebSocket server.
+* Skor dihitung oleh server.
+
+4. Perhitungan Skor
+
+* Jawaban benar maksimal 3 detik: 100 poin.
+* Jawaban benar lebih dari 3 sampai 6 detik: 70 poin.
+* Jawaban benar lebih dari 6 sampai 10 detik: 50 poin.
+* Jawaban salah: 0 poin.
+* Waktu habis: 0 poin.
+
+5. Teknologi yang Digunakan
+
+* PHP untuk proses server dan pengolahan database.
+* JavaScript untuk interaksi halaman, timer, dan komunikasi WebSocket.
+* MySQL untuk menyimpan soal, pemain, dan hasil permainan.
+* WebSocket untuk komunikasi real-time.
+* Ratchet sebagai library WebSocket pada PHP.
+* HTML dan CSS untuk tampilan aplikasi.
+* Laragon untuk menjalankan Apache dan MySQL pada local server.
+
+6. Alur Sistem
+
+7. Host dan player membuka aplikasi.
+
+8. Host masuk menggunakan password admin.
+
+9. Player masuk menggunakan nama masing-masing.
+
+10. Semua pengguna terhubung ke WebSocket server.
+
+11. Host memulai permainan jika terdapat minimal dua player.
+
+12. Sistem mengambil lima soal dari database.
+
+13. Player menjawab soal.
+
+14. Jawaban dikirim ke server.
+
+15. Server memeriksa jawaban dan menghitung skor.
+
+16. Skor dikirim kembali secara real-time.
+
+17. Setelah permainan selesai, hasil disimpan ke database.
+
+18. Data ditampilkan melalui leaderboard dan dashboard statistik.
+
+19. Struktur Database
+
+Database bernama:
+
+real_time_quiz_arena
+
+Tabel utama:
+
+A. questions
+
+Menyimpan teks soal, pilihan jawaban A–D, dan jawaban benar.
+
+B. players
+
+Menyimpan nama pemain yang telah menyelesaikan permainan.
+
+C. game_results
+
+Menyimpan skor, jumlah jawaban benar, total soal, rata-rata waktu respons, dan waktu bermain.
+
+8. Leaderboard
+
+Leaderboard menampilkan:
+
+* Ranking pemain.
+* Nama pemain.
+* Total permainan.
+* Total skor.
+* Jumlah jawaban benar.
+* Total soal.
+* Akurasi.
+* Rata-rata waktu respons.
+* Waktu terakhir bermain.
+
+Jika seorang pemain menggunakan nama yang sama pada beberapa permainan, hasilnya akan diakumulasikan.
+
+9. Dashboard Statistik
+
+Dashboard statistik menampilkan:
+
+* Total data permainan.
+* Total pemain unik.
+* Total seluruh skor.
+* Rata-rata skor per permainan.
+* Akurasi keseluruhan.
+* Rata-rata waktu respons keseluruhan.
+
+10. Analisis Statistik
+
+Data permainan akan digunakan untuk menjawab:
+
+* Apakah performa pemain meningkat setelah bermain beberapa kali?
+* Apakah terdapat pemain yang lebih konsisten daripada pemain lainnya?
+* Apakah pemain dengan waktu respons lebih cepat memperoleh skor lebih tinggi?
+* Apakah hipotesis dalam proposal terbukti?
+
+Setiap pemain sebaiknya bermain minimal tiga kali menggunakan nama yang sama.
+
+11. Cara Menjalankan Project
+
+12. Salin folder project ke:
+
+C:\laragon\www\REAL-TIME-QUIZ-ARENA
+
+2. Jalankan Laragon.
+
+3. Aktifkan Apache dan MySQL.
+
+4. Import file database:
+
+DATABASE\real_time_quiz_arena.sql
+
+5. Buka terminal pada folder project.
+
+6. Jika folder vendor belum tersedia, jalankan:
+
+composer install
+
+7. Jalankan WebSocket server:
+
+php websocket_server.php
+
+8. Buka aplikasi melalui browser:
+
+http://localhost/REAL-TIME-QUIZ-ARENA/main.php
+
+12. Catatan Penting
+
+* Terminal WebSocket harus tetap menyala selama permainan.
+* Jangan menutup Laragon ketika game digunakan.
+* Jangan menghapus data sebelum analisis statistik selesai.
+* Gunakan nama player yang sama pada setiap sesi.
+* Seluruh perangkat harus menggunakan jaringan yang sama jika bermain dari perangkat berbeda.

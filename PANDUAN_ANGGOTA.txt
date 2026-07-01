@@ -1,0 +1,66 @@
+PANDUAN SINGKAT ANGGOTA
+REAL-TIME QUIZ ARENA
+
+A. UNTUK MEMAHAMI PROJECT
+
+Buka dan pelajari file berikut:
+
+1. DOKUMEN\Proposal_Real_Time_Quiz_Arena.pdf
+2. PENJELASAN_PROJECT.txt
+3. Folder SCREENSHOT
+4. Folder SOURCE_CODE
+
+Real-Time Quiz Arena adalah game kuis multiplayer berbasis web yang menggunakan WebSocket untuk komunikasi real-time.
+
+Host bertugas mengatur permainan, sedangkan player menjawab soal. Game membutuhkan minimal dua player.
+
+B. CARA MENCOBA GAME BERSAMA
+
+1. Pastikan seluruh anggota terhubung ke jaringan Wi-Fi yang sama.
+2. Laptop server harus menjalankan Laragon.
+3. Apache dan MySQL harus aktif.
+4. WebSocket server harus dijalankan menggunakan:
+
+php websocket_server.php
+
+5. Anggota membuka alamat IP laptop server melalui browser.
+6. Satu anggota masuk sebagai host dan anggota lainnya masuk sebagai player.
+
+Password host:
+
+pocongsalto
+
+C. ATURAN PERMAINAN
+
+1. Minimal terdapat dua player.
+2. Setiap permainan terdiri dari lima soal.
+3. Waktu menjawab setiap soal adalah sepuluh detik.
+4. Jawaban benar maksimal tiga detik memperoleh 100 poin.
+5. Jawaban benar lebih dari tiga sampai enam detik memperoleh 70 poin.
+6. Jawaban benar lebih dari enam sampai sepuluh detik memperoleh 50 poin.
+7. Jawaban salah atau waktu habis memperoleh 0 poin.
+8. Skor dihitung secara otomatis oleh WebSocket server.
+
+D. PENGAMBILAN DATA FINAL
+
+1. Setiap anggota menggunakan nama yang sama pada setiap permainan.
+2. Setiap pemain bermain minimal tiga kali.
+3. Jangan menekan tombol Hapus Data.
+4. Setelah permainan selesai, pastikan hasil tersimpan.
+5. Data akan digunakan untuk laporan, statistik, slide, dan video demo.
+
+E. PEMBAGIAN PEMAHAMAN
+
+Setiap anggota harus memahami:
+
+1. Konsep game.
+2. Peran host dan player.
+3. Fungsi WebSocket.
+4. Fungsi database.
+5. Mekanisme perhitungan skor.
+6. Leaderboard dan dashboard statistik.
+7. Hasil analisis performa pemain.
+
+F. CATATAN
+
+Source code utama dan database berada pada laptop server. Anggota tetap dapat memahami project melalui proposal, penjelasan project, screenshot, source code salinan, dan hasil data permainan yang dibagikan.
